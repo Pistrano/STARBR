@@ -1,4 +1,4 @@
-import type { Phase, Stats } from '../types/game';
+import type { Stats } from '../types/game';
 
 export const PHASES = ['Anonimato', 'Ascensão', 'Estrelato'] as const;
 export const LIVING_COST = [150, 900, 8000];
