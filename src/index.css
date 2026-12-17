@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #17161b;
+  --color-surface: #222028;
+  --color-line: #3a3644;
+  --color-ink: #f4f1f8;
+  --color-muted: #aaa5b8;
+  --color-magenta: #d92d74;
+  --color-purple: #8b5cf6;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+body { @apply bg-bg text-ink font-sans antialiased; color-scheme: dark; }
+h1, h2 { @apply font-display; }
+:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 2px; }
+
+.vinyl {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--color-bg) 0 3%, var(--color-magenta) 3.5% 30%, transparent 30.5%),
+    repeating-radial-gradient(circle, #0c0b0f 0 3px, #26242d 4px 5px);
+  animation: spin 12s linear infinite;
+  position: relative;
+}
+.vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(transparent 0 40deg, #8b5cf655 70deg, transparent 100deg 220deg, #ffffff22 250deg, transparent 280deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+
+.phase-0 { --accent: #8b5cf6; }
+.phase-1 { --accent: #d92d74; }
+.phase-2 { --accent: #f2b441; }
+.scene { position: relative; min-height: 11rem; overflow: hidden; }
+.scene-quarto { background: radial-gradient(circle at 80% 20%, #8b5cf680, transparent 55%), #1d1a27; }
+.scene-palco { background: conic-gradient(from 160deg at 20% -10%, transparent, #d92d7499 20deg, transparent 40deg),
+  conic-gradient(from 160deg at 80% -10%, transparent, #8b5cf699 20deg, transparent 40deg), #0f0d14; }
+.scene-estudio { background: radial-gradient(circle at 50% 120%, #8b5cf666, transparent 60%), repeating-conic-gradient(#232029 0 25%, #1a181f 0 50%) 0 0 / 2.5rem 2.5rem; }
+.scene-escritorio { background: linear-gradient(115deg, transparent 40%, #f2b44133), repeating-linear-gradient(#2b2733 0 14px, #1c1a23 14px 20px); }
+.scene-celular { background: radial-gradient(#ffffff22 1px, transparent 1.5px) 0 0 / 14px 14px, linear-gradient(150deg, #43206b, #6d1c45); }
+.scene-rua { background: linear-gradient(90deg, #100e16 0 12%, transparent 0 18%, #100e16 0 31%, transparent 0 62%, #100e16 0 74%, transparent 0 84%, #100e16 0) bottom / 100% 45% no-repeat,
+  linear-gradient(#2a1c4d, #b0406a 80%, #f2b441); }
+.enter { animation: enter .35s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
