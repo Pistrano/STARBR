@@ -37,6 +37,7 @@ export interface GameState {
   ledger: LedgerEntry[];
   result: string | null;
   ended: string | null;
+  agenda?: import('./shows').Booking[];
   drafts?: import('./music').Draft[];
   releases?: import('./music').Release[];
   /** Opcionais para continuar lendo saves da Etapa 2. */

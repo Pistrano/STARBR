@@ -15,3 +15,10 @@ export const PROMOS = [
   { name: 'Playlists e imprensa', cost: 1500, reach: 2, ind: 4, reg: 0 },
   { name: 'Shows de lançamento', cost: 1200, reach: 1.4, ind: 1, reg: 8 },
 ];
+
+/** size multiplica o alcance; costMult o custo; gap são as semanas entre lançamentos; decay é a queda semanal das plays. */
+export const FORMATS = [
+  { id: 'single', name: 'Single', tracks: 1, size: 1, costMult: 1, gap: 4, decay: 0.85 },
+  { id: 'ep', name: 'EP (4 faixas)', tracks: 4, size: 2, costMult: 2, gap: 8, decay: 0.88 },
+  { id: 'album', name: 'Álbum (8 faixas)', tracks: 8, size: 3.5, costMult: 3.5, gap: 14, decay: 0.92 },
+];

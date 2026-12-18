@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { Chip } from '../components/ui';
 import { GENRES } from '../data/options';
-import { chart, news, risingArtists, viralChart, type ChartEntry } from '../game/rankings/world';
+import { albumChart, chart, news, risingArtists, viralChart, type ChartEntry } from '../game/rankings/world';
 import type { GameState } from '../types/game';
 
-const VIEWS = ['Top 50 Brasil', 'Viral Brasil', 'Por gênero', 'Em ascensão', 'Notícias'] as const;
+const VIEWS = ['Top 50 Brasil', 'Viral Brasil', 'Por gênero', 'Álbuns', 'Em ascensão', 'Notícias'] as const;
 
 export function Rankings({ game }: { game: GameState }) {
   const [view, setView] = useState<(typeof VIEWS)[number]>('Top 50 Brasil');
   const [genre, setGenre] = useState(game.artist.mainGenre);
   const all = chart(game);
   const best = all.findIndex((e) => e.mine);
-  const list: ChartEntry[] = view === 'Viral Brasil' ? viralChart(all)
+  const list: ChartEntry[] = view === 'Álbuns' ? albumChart(game)
+    : view === 'Viral Brasil' ? viralChart(all)
     : view === 'Por gênero' ? all.filter((e) => e.genre === genre).slice(0, 20)
     : view === 'Top 50 Brasil' ? all.slice(0, 50) : [];
 
@@ -32,7 +33,7 @@ export function Rankings({ game }: { game: GameState }) {
           {risingArtists(game).map((r) => <li key={r.artist} className="flex justify-between gap-3 py-2"><span>{r.artist}, {r.genre}</span><span>+{r.growth}%</span></li>)}
         </ul>
       )}
-      {(view === 'Top 50 Brasil' || view === 'Viral Brasil' || view === 'Por gênero') && (
+      {(view === 'Top 50 Brasil' || view === 'Álbuns' || view === 'Viral Brasil' || view === 'Por gênero') && (
         <ol className="space-y-1">
           {list.length === 0 && <li className="text-muted">Nenhuma música nesta lista agora.</li>}
           {list.map((e, i) => (

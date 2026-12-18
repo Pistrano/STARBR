@@ -1,5 +1,7 @@
 import { applyFx, endReason, pickEvent } from '../events/engine';
+import { FORMATS } from '../../data/music/options';
 import { chart } from '../rankings/world';
+import { playShows } from '../shows/shows';
 import { roll } from './roll';
 import { ACTIONS, COMPOSE, LIVING_COST, type Action } from '../../data/actions';
 import type { GameState, LedgerEntry, Phase, Stats } from '../../types/game';
@@ -22,12 +24,13 @@ export function advanceWeek(game: GameState, actionId: string): GameState {
   const position = chart(game).findIndex((e) => e.mine) + 1;
   const charted = position > 0 && position <= 50;
   if (charted) { stats.industry += 2; stats.national += position <= 10 ? 3 : 1; }
+  const played = playShows(game, stats);
   for (const [key, delta] of Object.entries(action.effects) as [keyof Stats, number][]) stats[key] += delta;
   for (const key of ['national', 'regional', 'industry', 'reputation', 'engagement'] as const) stats[key] = percent(stats[key]);
   stats.listeners = Math.round(old.listeners * 0.8 + stats.followers * 0.1);
 
   const releases = (game.releases ?? []).map((r) => {
-    const streams = Math.round(r.streams * 0.85);
+    const streams = Math.round(r.streams * (FORMATS.find((f) => f.id === r.kind)?.decay ?? 0.85));
     return { ...r, streams, total: r.total + streams };
   });
   const plays = releases.reduce((sum, r) => sum + r.streams, 0);
@@ -38,6 +41,7 @@ export function advanceWeek(game: GameState, actionId: string): GameState {
     { week, label: `Custo: ${action.label[phase]}`, amount: -action.cost[phase] },
     { week, label: 'Royalties', amount: Math.round(stats.listeners * 0.01 + plays * 0.05) },
     { week, label: 'Custo de vida e equipe', amount: -LIVING_COST[phase] },
+    ...played.entries,
   ].filter((e) => e.amount !== 0);
   const money = game.money + entries.reduce((sum, e) => sum + e.amount, 0);
   const debtWeeks = money < 0 ? game.debtWeeks + 1 : 0;
@@ -50,7 +54,8 @@ export function advanceWeek(game: GameState, actionId: string): GameState {
   const result = `${charted ? `Sua música está em ${position}º no Top 50. ` : ''}${action.outcome} ${gained > 0 ? `Você ganhou ${gained.toLocaleString('pt-BR')} seguidores.` : ''}${
     next !== phase ? ' Sua carreira entrou numa nova fase!' : ''}`;
 
-  let state: GameState = { ...game, week: week + 1, releases, stats, money, debtWeeks, phase: next, result,
+  let state: GameState = { ...game, week: week + 1, releases, stats, money, debtWeeks, phase: next, result: result + played.texts.map((t) => ` ${t}`).join(''),
+    agenda: (game.agenda ?? []).filter((b) => b.week > week),
     ledger: [...entries, ...game.ledger].slice(0, 200), updatedAt: new Date().toISOString() };
 
   const queue = game.queue ?? [];

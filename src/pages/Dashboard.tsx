@@ -9,11 +9,12 @@ import { sceneFor } from '../data/scenes';
 import { advanceWeek, canAfford, DEBT_LIMIT } from '../game/engine/advanceWeek';
 import { canChoose, resolveEvent } from '../game/events/engine';
 import type { GameState } from '../types/game';
+import { Agenda } from './Agenda';
 import { Music } from './Music';
 import { Profile } from './Profile';
 import { Rankings } from './Rankings';
 
-const TABS = ['Semana', 'Música', 'Rankings', 'Números', 'Finanças', 'Artista'] as const;
+const TABS = ['Semana', 'Música', 'Agenda', 'Rankings', 'Números', 'Finanças', 'Artista'] as const;
 const ACTION_ICONS: Record<string, typeof Mic> = { show: Mic, post: Video, promo: Megaphone, freela: Briefcase, drama: Flame };
 
 export function Dashboard({ game, onPlay, onExit }: { game: GameState; onPlay: (g: GameState) => void; onExit: () => void }) {
@@ -78,6 +79,7 @@ export function Dashboard({ game, onPlay, onExit }: { game: GameState; onPlay: (
 
       {tab === 'Semana' && scene()}
       {tab === 'Música' && <Music game={game} onDone={play} />}
+      {tab === 'Agenda' && <Agenda game={game} onChange={onPlay} />}
       {tab === 'Rankings' && <Rankings game={game} />}
       {tab === 'Números' && (
         <dl className="space-y-3">
